@@ -1,24 +1,45 @@
+# Modified by jawsome1, 2026. See CHANGES.md.
 name: Build Firmware
 
 on:
   push:
     branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      extra:
+        description: Extra options for the Everyone edition, such as ENABLE_FEAT_F4HWN_INV=0
+        default: ""
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [ everyone ]
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
 
     - name: Compile firmware
+      env:
+        EXTRA: ${{ inputs.extra }}
       run: |
         chmod +x compile-with-docker.sh
-        ./compile-with-docker.sh
+        ./compile-with-docker.sh ${{ matrix.edition }}
+
+    - name: Show size and checksum
+      run: |
+        ls -l compiled-firmware
+        sha256sum compiled-firmware/*.bin
 
     - name: Upload firmware artifact
       uses: actions/upload-artifact@v4
       with:
-        name: firmware-artifact
-        path: compiled-firmware/f4hwn.packed.bin
+        name: firmware-${{ matrix.edition }}
+        path: compiled-firmware/*.packed.bin
+        if-no-files-found: error

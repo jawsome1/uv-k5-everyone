@@ -14,6 +14,8 @@
  *     limitations under the License.
  */
 
+// Modified by jawsome1, 2026. See CHANGES.md.
+
 #include <string.h>
 
 #include "app/dtmf.h"
@@ -25,6 +27,10 @@
 #include "driver/eeprom.h"
 #include "misc.h"
 #include "settings.h"
+
+#if defined(ENABLE_FEAT_F4HWN_SCAN_SPEED) && !defined(ENABLE_FEAT_F4HWN_NARROWER)
+    #error "ENABLE_FEAT_F4HWN_SCAN_SPEED is saved next to SetNFM and needs ENABLE_FEAT_F4HWN_NARROWER"
+#endif
 #include "ui/menu.h"
 
 #ifdef ENABLE_FEAT_F4HWN_RESET_CHANNEL
@@ -79,6 +85,11 @@ void SETTINGS_InitEEPROM(void)
     #ifdef ENABLE_FEAT_F4HWN_NARROWER
         gEeprom.TAIL_TONE_ELIMINATION = Data[6] & 0x01;
         gSetting_set_nfm = (Data[6] >> 1) & 0x01;
+        #ifdef ENABLE_FEAT_F4HWN_SCAN_SPEED
+            gSetting_scan_speed = (Data[6] >> 3) & 0x03;
+            if (gSetting_scan_speed > 2)
+                gSetting_scan_speed = 0;
+        #endif
     #else
         gEeprom.TAIL_TONE_ELIMINATION = (Data[6] < 2) ? Data[6] : false;
     #endif
@@ -278,7 +289,7 @@ void SETTINGS_InitEEPROM(void)
 
     // 0F40..0F47
     EEPROM_ReadBuffer(0x0F40, Data, 8);
-    gSetting_F_LOCK            = (Data[0] < F_LOCK_LEN) ? Data[0] : F_LOCK_DEF;
+    gSetting_F_LOCK            = (Data[0] < F_LOCK_LEN) ? Data[0] : F_LOCK_ALL;   // unknown value: no transmit
 #ifndef ENABLE_FEAT_F4HWN
     gSetting_350TX             = (Data[1] < 2) ? Data[1] : false;  // was true
 #endif
@@ -653,6 +664,9 @@ void SETTINGS_SaveSettings(void)
 
     #ifdef ENABLE_FEAT_F4HWN_NARROWER
         State[6] = (gEeprom.TAIL_TONE_ELIMINATION & 0x01) | ((gSetting_set_nfm & 0x03) << 1);
+        #ifdef ENABLE_FEAT_F4HWN_SCAN_SPEED
+            State[6] |= gSetting_scan_speed << 3;
+        #endif
     #else
         State[6] = gEeprom.TAIL_TONE_ELIMINATION;
     #endif

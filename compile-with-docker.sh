@@ -1,4 +1,5 @@
 #!/bin/sh
+# Modified by jawsome1, 2026. See CHANGES.md.
 
 IMAGE_NAME="uvk5"
 FIRMWARE_DIR="${PWD}/compiled-firmware"
@@ -77,7 +78,8 @@ bandscope() {
         ENABLE_SPECTRUM=1 \
         ENABLE_FMRADIO=0 \
         ENABLE_VOX=0 \
-        ENABLE_AIRCOPY=1 \
+        ENABLE_AIRCOPY=0 \
+        ENABLE_PWRON_PASSWORD=1 \
         ENABLE_FEAT_F4HWN_SCREENSHOT=1 \
         ENABLE_FEAT_F4HWN_GAME=0 \
         ENABLE_FEAT_F4HWN_PMR=1 \
@@ -133,6 +135,33 @@ basic() {
         && cp f4hwn.basic* compiled-firmware/"
 }
 
+everyone() {
+    if printf "%s\n" "${EXTRA:-}" | tr " " "\n" | grep -qvE "^(ENABLE_[A-Z0-9_]+=[01])?\$"; then
+        echo "EXTRA may only hold ENABLE_NAME=0 or ENABLE_NAME=1"
+        exit 1
+    fi
+    echo "Compiling Everyone..."
+    docker run -v "$FIRMWARE_DIR:/app/compiled-firmware" "$IMAGE_NAME" /bin/bash -c "\
+        cd /app && make -s \
+        ENABLE_SPECTRUM=1 \
+        ENABLE_FMRADIO=1 \
+        ENABLE_PWRON_PASSWORD=1 \
+        ENABLE_VOX=0 \
+        ENABLE_AIRCOPY=0 \
+        ENABLE_TX1750=0 \
+        ENABLE_AUDIO_BAR=0 \
+        ENABLE_FEAT_F4HWN_SPECTRUM=0 \
+        ENABLE_FEAT_F4HWN_RESUME_STATE=0 \
+        ENABLE_FEAT_F4HWN_CTR=0 \
+        ENABLE_FEAT_F4HWN_CA=0 \
+        ENABLE_FEAT_F4HWN_RX_TX_TIMER=0 \
+        ENABLE_SMALL_BOLD=0 \
+        ${EXTRA:-} \
+        EDITION_STRING=Everyone \
+        TARGET=f4hwn.everyone \
+        && cp f4hwn.everyone* compiled-firmware/"
+}
+
 rescueops() {
     echo "🚨 Compiling RescueOps..."
     docker run -v "$FIRMWARE_DIR:/app/compiled-firmware" "$IMAGE_NAME" /bin/bash -c "\
@@ -179,6 +208,7 @@ case "$1" in
     bandscope) bandscope ;;
     broadcast) broadcast ;;
     basic) basic ;;
+    everyone) everyone ;;
     rescueops) rescueops ;;
     game) game ;;
     all)
@@ -189,7 +219,7 @@ case "$1" in
         game
         ;;
     *)
-        echo "Usage: BASE=alpine:<tag> $0 {clean|custom|standard|bandscope|broadcast|basic|rescueops|game|all}"
+        echo "Usage: BASE=alpine:<tag> $0 {clean|custom|standard|bandscope|broadcast|basic|everyone|rescueops|game|all}"
         echo "Examples: BASE=alpine:3.22 … | BASE=alpine:3.21 … | BASE=alpine:3.19 … | BASE=alpine:edge …"
         exit 1
         ;;

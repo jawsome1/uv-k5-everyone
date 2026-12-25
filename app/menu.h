@@ -14,6 +14,8 @@
  *     limitations under the License.
  */
 
+// Modified by jawsome1, 2026. See CHANGES.md.
+
 #ifndef APP_MENU_H
 #define APP_MENU_H
 
@@ -23,7 +25,6 @@
     void writeXtalFreqCal(const int32_t value, const bool update_eeprom);
 #endif
 
-extern uint8_t gUnlockAllTxConfCnt;
 
 int MENU_GetLimits(uint8_t menu_id, int32_t *pMin, int32_t *pMax);
 void MENU_AcceptSetting(void);

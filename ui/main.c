@@ -14,6 +14,8 @@
  *     limitations under the License.
  */
 
+// Modified by jawsome1, 2026. See CHANGES.md.
+
 #include <string.h>
 #include <stdlib.h>  // abs()
 
@@ -736,7 +738,7 @@ void UI_DisplayMain(void)
 
         uint32_t frequency = gEeprom.VfoInfo[vfo_num].pRX->Frequency;
 
-        if(TX_freq_check(frequency) != 0 && gEeprom.VfoInfo[vfo_num].TX_LOCK == true)
+        if(TX_freq_check(frequency) != 0)
         {
             if(isMainOnly())
                 memcpy(p_line0 + 14, BITMAP_VFO_Lock, sizeof(BITMAP_VFO_Lock));

@@ -14,11 +14,15 @@
  *     limitations under the License.
  */
 
+// Modified by jawsome1, 2026. See CHANGES.md.
+
 #ifndef UI_LOCK_H
 #define UI_LOCK_H
 
+#include <stdbool.h>
+
 #ifdef ENABLE_PWRON_PASSWORD
-    void UI_DisplayLock(void);
+    void UI_DisplayLock(const bool setCode);
 #endif
 
 #endif

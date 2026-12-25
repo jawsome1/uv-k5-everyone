@@ -14,6 +14,8 @@
  *     limitations under the License.
  */
 
+// Modified by jawsome1, 2026. See CHANGES.md.
+
 #ifdef ENABLE_PWRON_PASSWORD
 
 #include <string.h>
@@ -21,15 +23,19 @@
 #include "ARMCM0.h"
 #include "app/uart.h"
 #include "audio.h"
+#include "bsp/dp32g030/gpio.h"
+#include "driver/gpio.h"
 #include "driver/keyboard.h"
 #include "driver/st7565.h"
+#include "driver/system.h"
 #include "misc.h"
 #include "settings.h"
 #include "ui/helper.h"
 #include "ui/inputbox.h"
 #include "ui/lock.h"
+#include "helper/boot.h"
 
-static void Render(void)
+static void Render(const bool setCode)
 {
     unsigned int i;
     char         String[7];
@@ -37,9 +43,9 @@ static void Render(void)
     memset(gStatusLine,  0, sizeof(gStatusLine));
     UI_DisplayClear();
 
-    UI_PrintString("PASSWORD", 0, 127, 1, 10);
+    UI_PrintString(setCode ? "NEW CODE" : "LOGIN", 0, 127, 1, 10);
     for (i = 0; i < 6; i++)
-        String[i] = (gInputBox[i] == 10) ? '-' : 'x';
+        String[i] = (gInputBox[i] == 10) ? '-' : setCode ? '0' + gInputBox[i] : 'x';
     String[6] = 0;
     UI_PrintString(String, 0, 127, 3, 12);
 
@@ -47,7 +53,8 @@ static void Render(void)
     ST7565_BlitFullScreen();
 }
 
-void UI_DisplayLock(void)
+// asks for the login code, or for a new one if setCode is true
+void UI_DisplayLock(const bool setCode)
 {
     KEY_Code_t  Key;
     BEEP_Type_t Beep;
@@ -103,9 +110,11 @@ void UI_DisplayLock(void)
                                 gInputBoxIndex = 0;
                                 Password = StrToUL(INPUTBOX_GetAscii());
 
-                                if ((gEeprom.POWER_ON_PASSWORD) == Password)
+                                if (setCode || gEeprom.POWER_ON_PASSWORD == Password)
                                 {
+                                    gEeprom.POWER_ON_PASSWORD = Password;
                                     AUDIO_PlayBeep(BEEP_1KHZ_60MS_OPTIONAL);
+                                    BOOT_WaitForRelease();
                                     return;
                                 }
 
@@ -124,6 +133,11 @@ void UI_DisplayLock(void)
                             {
                                 gInputBox[--gInputBoxIndex] = 10;
                                 gUpdateDisplay = true;
+                            }
+                            else if (setCode)
+                            {   // cancelled, keep the old code
+                                BOOT_WaitForRelease();
+                                return;
                             }
 
                             AUDIO_PlayBeep(BEEP_1KHZ_60MS_OPTIONAL);
@@ -152,7 +166,7 @@ void UI_DisplayLock(void)
 #endif
         if (gUpdateDisplay)
         {
-            Render();
+            Render(setCode);
             gUpdateDisplay = false;
         }
     }

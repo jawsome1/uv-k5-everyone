@@ -14,6 +14,8 @@
  *     limitations under the License.
  */
 
+// Modified by jawsome1, 2026. See CHANGES.md.
+
 #ifndef SETTINGS_H
 #define SETTINGS_H
 
@@ -46,8 +48,6 @@ enum TxLockModes_t {
 #endif
     F_LOCK_CE,
     F_LOCK_GB,
-    F_LOCK_430,
-    F_LOCK_438,
 #ifdef ENABLE_FEAT_F4HWN_PMR
     F_LOCK_PMR,
 #endif
@@ -55,7 +55,6 @@ enum TxLockModes_t {
     F_LOCK_GMRS_FRS_MURS,
 #endif
     F_LOCK_ALL, // disable TX on all frequencies
-    F_LOCK_NONE, // enable TX on all frequencies
     F_LOCK_LEN
 };
 

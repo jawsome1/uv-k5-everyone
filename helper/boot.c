@@ -14,6 +14,8 @@
  *     limitations under the License.
  */
 
+// Modified by jawsome1, 2026. See CHANGES.md.
+
 #include <string.h>
 
 #ifdef ENABLE_AIRCOPY
@@ -68,6 +70,21 @@ BOOT_Mode_t BOOT_GetMode(void)
     }
 
     return BOOT_MODE_NORMAL;
+}
+
+// wait until all buttons have been released for 500ms, so the last press is not used again
+void BOOT_WaitForRelease(void)
+{
+    for (int i = 0; i < 50;)
+    {
+        i = (GPIO_CheckBit(&GPIOC->DATA, GPIOC_PIN_PTT) && KEYBOARD_Poll() == KEY_INVALID) ? i + 1 : 0;
+        SYSTEM_DelayMs(10);
+    }
+    gKeyReading0     = KEY_INVALID;
+    gKeyReading1     = KEY_INVALID;
+    gDebounceCounter = 0;
+    gUpdateDisplay   = true;
+    gUpdateStatus    = true;
 }
 
 void BOOT_ProcessMode(BOOT_Mode_t Mode)

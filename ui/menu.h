@@ -14,6 +14,8 @@
  *     limitations under the License.
  */
 
+// Modified by jawsome1, 2026. See CHANGES.md.
+
 #ifndef UI_MENU_H
 #define UI_MENU_H
 
@@ -46,7 +48,6 @@ enum
 #endif
     MENU_BCL,
 #ifdef ENABLE_FEAT_F4HWN
-    MENU_TX_LOCK, 
 #endif
     MENU_MEM_CH,
     MENU_DEL_CH,
@@ -64,6 +65,12 @@ enum
     MENU_VOICE,
 #endif
     MENU_SC_REV,
+#ifdef ENABLE_PWRON_PASSWORD
+    MENU_LOGIN,
+#endif
+#ifdef ENABLE_FEAT_F4HWN_SCAN_SPEED
+    MENU_SC_SPD,
+#endif
     MENU_AUTOLK,
     MENU_S_ADD1,
     MENU_S_ADD2,
@@ -189,6 +196,9 @@ extern const char        gSubMenu_D_RSP[4][11];
     extern const char    gSubMenu_SET_TOT[4][7];
     extern const char    gSubMenu_SET_LCK[2][9];
     extern const char    gSubMenu_SET_MET[2][8];
+    #ifdef ENABLE_FEAT_F4HWN_SCAN_SPEED
+        extern const char    gSubMenu_SC_SPD[3][7];
+    #endif
     #ifdef ENABLE_FEAT_F4HWN_NARROWER
         extern const char    gSubMenu_SET_NFM[2][9];
     #endif

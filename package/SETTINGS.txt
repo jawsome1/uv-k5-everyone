@@ -1,0 +1,46 @@
+# ------------------------------------------------------------------
+#  YOUR RADIO SETTINGS
+#  Change the words after the = sign, save this file (Ctrl+S),
+#  then double-click INSTALL.cmd.
+#  true = yes / on       false = no / off
+# ------------------------------------------------------------------
+
+# --- Start screen -------------------------------------------------
+# Your name or callsign, up to 8 letters
+NAME = MY NAME
+# Second line, up to 12 letters. Leave empty to show the battery level.
+SECOND_LINE =
+START_SCREEN = true
+
+# --- Transmit (RTX) -----------------------------------------------
+# Only say true if you have a ham licence (Technician or higher).
+# false = the radio only listens, and the talk button does nothing.
+TRANSMIT_HAM = false
+# true = 5 watts, false = about 1 watt
+HIGH_POWER = false
+# There is no transmit switch for CB, HF, GMRS, FRS, MURS, marine,
+# aircraft or police: this radio isn't approved to transmit there.
+
+# --- Channels to listen to (RX) -----------------------------------
+HAM = true
+SPACE_STATION = true
+HF = true
+CB = true
+GMRS_FRS = true
+MURS = true
+MARINE = true
+AIRCRAFT = true
+WEATHER = true
+# POLICE_FIRE is the national emergency channels
+POLICE_FIRE = true
+# true = leave the channels already on the radio alone
+KEEP_MY_CHANNELS = false
+
+# --- Other --------------------------------------------------------
+# Show channel names instead of frequencies
+SHOW_NAMES = true
+# Scan speed: NORMAL, FAST or TURBO
+SCAN_SPEED = FAST
+# Ask for a 6-digit code when the radio turns on. Write the code down!
+LOGIN = false
+LOGIN_CODE =

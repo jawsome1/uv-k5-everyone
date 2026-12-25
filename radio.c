@@ -14,6 +14,8 @@
  *     limitations under the License.
  */
 
+// Modified by jawsome1, 2026. See CHANGES.md.
+
 #include "driver/bk4819-regs.h"
 #include <string.h>
 
@@ -1096,7 +1098,7 @@ void RADIO_PrepareTX(void)
     RADIO_SelectCurrentVfo();
 
 #ifdef ENABLE_FEAT_F4HWN
-        if(TX_freq_check(gCurrentVfo->pTX->Frequency) != 0 && gCurrentVfo->TX_LOCK == true
+        if(TX_freq_check(gCurrentVfo->pTX->Frequency) != 0
     #if defined(ENABLE_ALARM) || defined(ENABLE_TX1750)
             && gAlarmState != ALARM_STATE_SITE_ALARM
     #endif

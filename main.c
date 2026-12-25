@@ -14,6 +14,8 @@
  *     limitations under the License.
  */
 
+// Modified by jawsome1, 2026. See CHANGES.md.
+
 #include <stdint.h>
 #include <string.h>
 #include <stdio.h>     // NULL
@@ -164,18 +166,7 @@ void Main(void)
         #ifdef ENABLE_FEAT_F4HWN
             gEeprom.KEY_LOCK = 0;
             SETTINGS_SaveSettings();
-            #ifndef ENABLE_VOX
-                gMenuCursor = 67; // move to hidden section, fix me if change... !!! Remove VOX and Mic Bar
-            #else
-                gMenuCursor = 68; // move to hidden section, fix me if change... !!!
-            #endif
-
-            #ifdef ENABLE_NOAA
-                gMenuCursor += 1; // move to hidden section, fix me if change... !!!
-            #endif
-            #ifdef ENABLE_FEAT_F4HWN_RESCUE_OPS
-                gMenuCursor += 1; // move to hidden section, fix me if change... !!!
-            #endif
+            gMenuCursor = UI_MENU_GetMenuIdx(FIRST_HIDDEN_MENU_ITEM);
             gSubMenuSelection = gSetting_F_LOCK;
         #endif
     }
@@ -197,15 +188,7 @@ void Main(void)
         UI_DisplayReleaseKeys();
         BACKLIGHT_TurnOn();
 
-        // 500ms
-        for (int i = 0; i < 50;)
-        {
-            i = (GPIO_CheckBit(&GPIOC->DATA, GPIOC_PIN_PTT) && KEYBOARD_Poll() == KEY_INVALID) ? i + 1 : 0;
-            SYSTEM_DelayMs(10);
-        }
-        gKeyReading0 = KEY_INVALID;
-        gKeyReading1 = KEY_INVALID;
-        gDebounceCounter = 0;
+        BOOT_WaitForRelease();
     }
 
     if (!gChargingWithTypeC && gBatteryDisplayLevel == 0)
@@ -230,15 +213,10 @@ void Main(void)
 #else
         if (gEeprom.POWER_ON_DISPLAY_MODE != POWER_ON_DISPLAY_MODE_NONE)
 #endif
-        {   // 2.55 second boot-up screen
-            while (boot_counter_10ms > 0)
-            {
-                if (KEYBOARD_Poll() != KEY_INVALID)
-                {   // halt boot beeps
-                    boot_counter_10ms = 0;
-                    break;
-                }
-            }
+        {   // keep the start screen until any button is pressed; that press does nothing else
+            while (KEYBOARD_Poll() == KEY_INVALID && GPIO_CheckBit(&GPIOC->DATA, GPIOC_PIN_PTT)) {}
+            boot_counter_10ms = 0;
+            BOOT_WaitForRelease();
             RADIO_SetupRegisters(true);
         }
 
@@ -246,18 +224,8 @@ void Main(void)
         if (gEeprom.POWER_ON_PASSWORD < 1000000)
         {
             bIsInLockScreen = true;
-            UI_DisplayLock();
+            UI_DisplayLock(false);
             bIsInLockScreen = false;
-
-            // 500ms
-            for (int i = 0; i < 50;)
-            {
-                i = (GPIO_CheckBit(&GPIOC->DATA, GPIOC_PIN_PTT) && KEYBOARD_Poll() == KEY_INVALID) ? i + 1 : 0;
-                SYSTEM_DelayMs(10);
-            }
-            gKeyReading0 = KEY_INVALID;
-            gKeyReading1 = KEY_INVALID;
-            gDebounceCounter = 0;
         }
 #endif
 

@@ -14,6 +14,8 @@
  *     limitations under the License.
  */
 
+// Modified by jawsome1, 2026. See CHANGES.md.
+
 #include <string.h>
 
 #include "driver/eeprom.h"
@@ -31,6 +33,13 @@
 #ifdef ENABLE_FEAT_F4HWN_SCREENSHOT
     #include "screenshot.h"
 #endif
+
+// Sunburst shown left of the first start screen line
+static const uint8_t BITMAP_Sunburst[2][15] =
+{
+    {0x80, 0x80, 0x90, 0xA0, 0xEE, 0xD8, 0xE0, 0xFF, 0xF0, 0xD8, 0xA6, 0xB0, 0x90, 0x80, 0x80},
+    {0x00, 0x00, 0x04, 0x06, 0x32, 0x0D, 0x07, 0x7F, 0x03, 0x0D, 0x3B, 0x02, 0x04, 0x00, 0x00}
+};
 
 void UI_DisplayReleaseKeys(void)
 {
@@ -117,6 +126,8 @@ void UI_DisplayWelcome(void)
             }
         }
 
+        memcpy(gFrameBuffer[0] + 8, BITMAP_Sunburst[0], sizeof(BITMAP_Sunburst[0]));
+        memcpy(gFrameBuffer[1] + 8, BITMAP_Sunburst[1], sizeof(BITMAP_Sunburst[1]));
         UI_PrintString(WelcomeString0, 0, 127, 0, 10);
         UI_PrintString(WelcomeString1, 0, 127, 2, 10);
 
@@ -131,7 +142,8 @@ void UI_DisplayWelcome(void)
         }
 
         sprintf(WelcomeString3, "%s Edition", Edition);
-        UI_PrintStringSmallNormal(WelcomeString3, 0, 127, 6);
+        UI_PrintStringSmallNormal(WelcomeString3, 0, 127, 5);
+        UI_PrintStringSmallNormal("Press any button", 0, 127, 6);
 
         /*
         #ifdef ENABLE_FEAT_F4HWN_RESCUE_OPS

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quansheng UV-K5 / UV-K6: easy install and guide</title>
+<style>
+body{font:17px/1.55 "Segoe UI",system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:2rem 1.2rem 4rem;color:#1d2329;background:#fff}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 .5rem}h2{font-size:1.35rem;margin:2.6rem 0 .6rem;border-top:2px solid #d9dee3;padding-top:1.2rem}h3{font-size:1.05rem;margin:1.5rem 0 .3rem}
+table{border-collapse:collapse;width:100%;margin:.8rem 0}th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid #d9dee3;vertical-align:top}th{background:#f1f4f6}
+code,kbd{font:.92em Consolas,monospace;background:#eef1f4;padding:.08em .35em;border-radius:4px}kbd{border:1px solid #b9c1c9}
+li{margin:.35rem 0}.warn{background:#fff4d6;border:1px solid #e3bd55;padding:.7rem 1rem;border-radius:6px}nav a{margin-right:1rem}
+</style></head><body>
+<h1>Quansheng UV-K5 / UV-K6: easy install and guide</h1>
+<p>Installs the custom firmware, up to 153 channels for the Tulsa, Oklahoma area, and your name on the start screen. Plan on about 15 minutes.</p>
+<nav><a href="#install">Install</a><a href="#settings">Settings</a><a href="#use">How to use it</a><a href="#channels">Channels</a><a href="#transmit">Transmitting</a><a href="#help">Problems</a></nav>
+
+<h2 id="install">Install</h2>
+<p class="warn"><b>Check your radio first.</b> This is only for the <b>UV-K5, UV-K5(8) and UV-K6</b>. Do <b>not</b> use it on a UV-K5 <b>V3</b> or a UV-K1. The model is on the label under the battery. If you aren't sure, ask before you start. Changing firmware is at your own risk.</p>
+<h3>You need</h3>
+<ul><li>A Windows computer</li><li>A USB programming cable with the two-pin plug (Kenwood or Baofeng style)</li><li>A charged battery</li></ul>
+<h3>Steps</h3>
+<ol>
+<li><b>Unzip.</b> Right-click the zip file, choose <b>Extract All</b>, and open the new folder.</li>
+<li><b>Edit your settings.</b> Double-click <code>SETTINGS.txt</code>, type your name, change what you like, and save with <kbd>Ctrl</kbd>+<kbd>S</kbd>.</li>
+<li><b>Double-click <code>INSTALL</code>.</b> If Windows shows a blue "protected your PC" box, click <b>More info</b>, then <b>Run anyway</b>. Only do that if you downloaded the zip from the jawsome1 project page on GitHub.</li>
+<li><b>Type <code>1</code></b> and press Enter, then follow the steps on the screen. It saves a backup, installs the firmware, and loads your channels and settings.</li>
+<li>When it says <b>ALL DONE</b>, turn the radio off, unplug the cable, and turn it on.</li>
+</ol>
+<p><b>Flashing mode</b> is the one tricky part: turn the radio off, hold the big talk button, and turn it on while still holding. The light comes on and the <b>screen stays blank</b>. That is correct. Push the cable in until it's all the way in; a loose plug is the most common problem.</p>
+<p>Don't touch the radio or cable while the firmware installs.</p>
+
+<h2 id="settings">Changing settings later</h2>
+<p>Edit <code>SETTINGS.txt</code>, save it, run <code>INSTALL</code>, and choose <b>3</b>. It takes about a minute and doesn't reinstall the firmware.</p>
+<table><tr><th>Setting</th><th>What it does</th></tr>
+<tr><td><code>NAME</code>, <code>SECOND_LINE</code></td><td>Text on the start screen. An empty second line shows the battery level.</td></tr>
+<tr><td><code>START_SCREEN</code></td><td><code>true</code> shows the start screen until you press a button.</td></tr>
+<tr><td><code>TRANSMIT_HAM</code></td><td><code>true</code> lets you talk on the 2 meter and 70 cm ham bands. <code>false</code> makes the radio listen only.</td></tr>
+<tr><td><code>HIGH_POWER</code></td><td><code>true</code> is about 5 watts, <code>false</code> about 1 watt.</td></tr>
+<tr><td><code>HAM</code>, <code>CB</code>, <code>MARINE</code> and so on</td><td>Which channel groups to load. Channel numbers stay the same if you leave a group out.</td></tr>
+<tr><td><code>KEEP_MY_CHANNELS</code></td><td><code>true</code> leaves the channels already on the radio alone.</td></tr>
+<tr><td><code>SHOW_NAMES</code></td><td><code>true</code> shows names only, <code>false</code> shows name and frequency.</td></tr>
+<tr><td><code>SCAN_SPEED</code></td><td><code>NORMAL</code>, <code>FAST</code> or <code>TURBO</code>. Faster can miss weak signals.</td></tr>
+<tr><td><code>LOGIN</code>, <code>LOGIN_CODE</code></td><td>Asks for a 6-digit code at power on. It keeps casual users out, but someone with a cable can get past it.</td></tr>
+</table>
+<p>Loading channels replaces the ones on the radio. The backup is in the <code>backups</code> folder. Keep it.</p>
+
+<h2 id="use">How to use it</h2>
+<p><kbd>F</kbd> is the <code>#</code> key at the bottom right. "F then 5" means press F, let go, then press 5.</p>
+<table><tr><th>To do this</th><th>Press</th></tr>
+<tr><td>Close the start screen</td><td>Any button (it won't transmit)</td></tr>
+<tr><td>Go to a channel</td><td>Its three digits, such as <code>059</code>, or up and down</td></tr>
+<tr><td>Switch between channels and typing a frequency</td><td>Hold <kbd>3</kbd></td></tr>
+<tr><td>Switch between the top and bottom channel</td><td>Hold <kbd>2</kbd></td></tr>
+<tr><td>Scan</td><td>Hold <kbd>*</kbd>. Stop with <kbd>EXIT</kbd></td></tr>
+<tr><td>Choose what it scans, while scanning</td><td><kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd>, or <kbd>5</kbd> for everything</td></tr>
+<tr><td>FM broadcast radio</td><td><kbd>F</kbd> then <kbd>0</kbd>. Up and down tune, or type <code>1045</code> for 104.5. Leave with <kbd>EXIT</kbd></td></tr>
+<tr><td>Spectrum view (live graph of nearby signals)</td><td><kbd>F</kbd> then <kbd>5</kbd>. Up and down move, <kbd>EXIT</kbd> leaves</td></tr>
+<tr><td>Find the frequency and tone of a radio close by</td><td><kbd>F</kbd> then <kbd>4</kbd></td></tr>
+<tr><td>Change transmit power</td><td><kbd>F</kbd> then <kbd>6</kbd></td></tr>
+<tr><td>Squelch (how much hiss is blocked)</td><td><kbd>F</kbd> then up or down</td></tr>
+<tr><td>Backlight</td><td><kbd>F</kbd> then <kbd>8</kbd></td></tr>
+</table>
+<h3>Menu</h3>
+<p>Press <kbd>MENU</kbd>, use up and down to find an item, <kbd>MENU</kbd> to open it, up and down to change it, <kbd>MENU</kbd> to save, and <kbd>EXIT</kbd> to leave.</p>
+<table><tr><th>Item</th><th>What it does</th></tr>
+<tr><td><code>ScnSpd</code></td><td>Scan speed</td></tr><tr><td><code>Login</code></td><td>Turn the login code on or off</td></tr>
+<tr><td><code>Mode</code></td><td>FM, AM (aircraft, CB) or USB (single sideband voice)</td></tr>
+<tr><td><code>ChDisp</code></td><td>Show frequency, channel number, name, or name and frequency</td></tr>
+<tr><td><code>F1Shrt</code>, <code>F1Long</code>, <code>F2Shrt</code>, <code>F2Long</code></td><td>What the two side buttons do, such as flashlight, monitor or scan</td></tr>
+<tr><td><code>BLTime</code></td><td>How long the backlight stays on</td></tr><tr><td><code>Sql</code></td><td>Squelch</td></tr></table>
+<p><code>SetCtr</code> is still listed but does nothing in this version. The hidden <code>F Lock</code> menu only offers ham band limits and transmit off.</p>
+
+<h2 id="channels">Channels</h2>
+<table><tr><th>Numbers</th><th>What's there</th><th>Scan key</th></tr>
+<tr><td>001-026</td><td>Tulsa ham repeaters and simplex (4 and 5 are listen only)</td><td>1</td></tr>
+<tr><td>027, 128-135</td><td>International Space Station. You only hear it while it passes over.</td><td>1</td></tr>
+<tr><td>028-038</td><td>Other ham bands, HF from 18 MHz up, and the WWV time signal</td><td>3</td></tr>
+<tr><td>039-044</td><td>Aircraft</td><td>2</td></tr><tr><td>045-053</td><td>Marine</td><td>2</td></tr><tr><td>054-058</td><td>MURS</td><td>3</td></tr>
+<tr><td><b>059-065</b></td><td><b>NOAA weather.</b> Try these first to check that the radio works.</td><td>none</td></tr>
+<tr><td>066-087</td><td>FRS and GMRS 1-22</td><td>3</td></tr><tr><td>088-127</td><td>CB 1-40 (106 is CB 19)</td><td>3</td></tr>
+<tr><td>164-181</td><td>National emergency channels</td><td>2</td></tr></table>
+<p>Weather isn't in a scan list because it never stops talking. The emergency channels are quiet most of the time. This radio can't decode digital or encrypted radio. CB and HF are weak on a small antenna.</p>
+
+<h2 id="transmit">Transmitting (RTX)</h2>
+<table><tr><th>Band</th><th>Listen</th><th>Talk</th></tr>
+<tr><td>Ham 2 m and 70 cm (144-148, 420-450 MHz)</td><td>Yes</td><td>Yes, with a ham licence and <code>TRANSMIT_HAM = true</code></td></tr>
+<tr><td>CB</td><td>Yes</td><td>No</td></tr><tr><td>HF</td><td>18 MHz and up</td><td>No</td></tr>
+<tr><td>GMRS and FRS</td><td>Yes</td><td>No</td></tr><tr><td>MURS, marine, aircraft, police, fire</td><td>Yes</td><td>No</td></tr></table>
+<p>This is on purpose. CB, FRS, GMRS, MURS and marine need radios approved for them, and this one isn't. The hardware also isn't built to transmit on CB or HF: it would put out almost nothing where you want it, and interference elsewhere.</p>
+<p>To talk with family without everyone getting a ham licence, buy approved <b>FRS</b> radios (no licence) or <b>GMRS</b> radios (one FCC licence covers the whole family, no test). You can listen to them on this radio.</p>
+
+<h2 id="help">Problems</h2>
+<h3>Cable not found</h3>
+<p>Try another USB port. If that doesn't help, most of these cables need the CH340 driver from the chip's maker, WCH: <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html">wch-ic.com</a>. Restart the computer after installing it.</p>
+<h3>The radio is not answering</h3>
+<p>Push the plug in harder. Then turn the radio off and on, and press a button to close the start screen: the cable doesn't work until you do.</p>
+<h3>Blank screen, light on</h3>
+<p>That's flashing mode. Unplug the cable, then turn the radio off and on without holding anything. If the screen is still blank after an installation that stopped, run <code>INSTALL</code> and choose <b>2</b>.</p>
+<h3>Forgot the login code</h3>
+<p>Set <code>LOGIN = false</code>, run <code>INSTALL</code>, and choose <b>3</b>. Press a button to close the start screen first. You don't need the code for this.</p>
+<h3>The talk button does nothing</h3>
+<p>Either <code>TRANSMIT_HAM</code> is <code>false</code>, or you're on a listen-only channel.</p>
+
+<h2>Credits</h2>
+<p>Put together by jawsome1. Based on <a href="https://github.com/armel/uv-k5-firmware-custom">F4HWN's firmware v4.3</a>, which builds on work by egzumer, DualTachyon and others. Apache License 2.0, see <code>files/LICENSE.txt</code>. Changed in this version: faster scanning, login setup, start screen, US ham transmit limits by default, and a different mix of features. No warranty.</p>
+</body></html>

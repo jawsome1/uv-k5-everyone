@@ -1,6 +1,9 @@
+// Modified by jawsome1, 2026. See CHANGES.md.
+
 
 #include "app/app.h"
 #include "app/chFrScanner.h"
+#include "driver/bk4819.h"
 #include "functions.h"
 #include "misc.h"
 #include "settings.h"
@@ -36,6 +39,23 @@ uint8_t             initialCROSS_BAND_RX_TX;
 
 static void NextFreqChannel(void);
 static void NextMemChannel(void);
+
+#ifdef ENABLE_FEAT_F4HWN_SCAN_SPEED
+// RSSI slack (0.5dB steps) so signals near the squelch threshold still get the full dwell
+#define SCAN_PROBE_SLACK 6
+
+static bool scanProbePending;
+#endif
+
+static void SetScanDwell(void)
+{
+#ifdef ENABLE_FEAT_F4HWN_SCAN_SPEED
+    scanProbePending       = gSetting_scan_speed != 0;
+    gScanPauseDelayIn_10ms = 9 >> gSetting_scan_speed;  // normal 90ms, fast 40ms, turbo 20ms
+#else
+    gScanPauseDelayIn_10ms = 9;   // 90ms .. <= ~60ms it misses signals (squelch response and/or PLL lock time) ?
+#endif
+}
 
 void CHFRSCANNER_Start(const bool storeBackupSettings, const int8_t scan_direction)
 {
@@ -104,6 +124,20 @@ void CHFRSCANNER_ContinueScanning(void)
 
 void CHFRSCANNER_ContinueScanning(void)
 {
+#ifdef ENABLE_FEAT_F4HWN_SCAN_SPEED
+    // after a short dwell the squelch may not have opened yet, so if there is
+    // enough signal give this frequency the normal dwell before moving on
+    const bool probe = scanProbePending;
+    scanProbePending = false;
+    if (probe && gCurrentFunction != FUNCTION_INCOMING &&
+        BK4819_GetRSSI() + SCAN_PROBE_SLACK >= gRxVfo->SquelchOpenRSSIThresh)
+    {
+        gScanPauseDelayIn_10ms = 9;
+        gScheduleScanListen    = false;
+        return;
+    }
+#endif
+
     if (gCurrentFunction == FUNCTION_INCOMING &&
         (IS_FREQ_CHANNEL(gNextMrChannel) || gCurrentCodeType == CODE_TYPE_OFF))
     {
@@ -239,7 +273,7 @@ static void NextFreqChannel(void)
     RADIO_SetupRegisters(true);
 
 #ifdef ENABLE_FASTER_CHANNEL_SCAN
-    gScanPauseDelayIn_10ms = 9;   // 90ms
+    SetScanDwell();
 #else
     gScanPauseDelayIn_10ms = scan_pause_delay_in_6_10ms;
 #endif
@@ -358,7 +392,7 @@ static void NextMemChannel(void)
     }
 
 #ifdef ENABLE_FASTER_CHANNEL_SCAN
-    gScanPauseDelayIn_10ms = 9;  // 90ms .. <= ~60ms it misses signals (squelch response and/or PLL lock time) ?
+    SetScanDwell();
 #else
     gScanPauseDelayIn_10ms = scan_pause_delay_in_3_10ms;
 #endif

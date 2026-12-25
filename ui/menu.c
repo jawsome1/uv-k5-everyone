@@ -14,6 +14,8 @@
  *     limitations under the License.
  */
 
+// Modified by jawsome1, 2026. See CHANGES.md.
+
 #include <string.h>
 #include <stdlib.h>
 
@@ -58,9 +60,6 @@ const t_menu_item MenuList[] =
     {"BusyCL",      MENU_BCL           }, // was "BCL"
     {"Compnd",      MENU_COMPAND       },
     {"Mode",        MENU_AM            }, // was "AM"
-#ifdef ENABLE_FEAT_F4HWN
-    {"TXLock",      MENU_TX_LOCK       }, 
-#endif
     {"ScAdd1",      MENU_S_ADD1        },
     {"ScAdd2",      MENU_S_ADD2        },
     {"ScAdd3",      MENU_S_ADD3        },
@@ -73,6 +72,9 @@ const t_menu_item MenuList[] =
     {"SList2",      MENU_SLIST2        },
     {"SList3",      MENU_SLIST3        },
     {"ScnRev",      MENU_SC_REV        },
+#ifdef ENABLE_FEAT_F4HWN_SCAN_SPEED
+    {"ScnSpd",      MENU_SC_SPD        },
+#endif
 #ifndef ENABLE_FEAT_F4HWN
     #ifdef ENABLE_NOAA
         {"NOAA-S",      MENU_NOAA_S    },
@@ -129,11 +131,16 @@ const t_menu_item MenuList[] =
         {"AM Fix",      MENU_AM_FIX        },
     #endif
 #endif
+#ifdef ENABLE_VOX
     {"VOX",         MENU_VOX           },
+#endif
 #ifdef ENABLE_FEAT_F4HWN
     {"SysInf",      MENU_VOL           }, // was "VOL"
 #else
     {"BatVol",      MENU_VOL           }, // was "VOL"
+#endif
+#ifdef ENABLE_PWRON_PASSWORD
+    {"Login",       MENU_LOGIN         },
 #endif
     {"RxMode",      MENU_TDR           },
     {"Sql",         MENU_SQL           },
@@ -147,7 +154,9 @@ const t_menu_item MenuList[] =
     {"SetLck",      MENU_SET_LCK       },
     {"SetMet",      MENU_SET_MET       },
     {"SetGUI",      MENU_SET_GUI       },
+#ifdef ENABLE_FEAT_F4HWN_RX_TX_TIMER
     {"SetTmr",      MENU_SET_TMR       },
+#endif
 #ifdef ENABLE_FEAT_F4HWN_SLEEP
     {"SetOff",       MENU_SET_OFF      },
 #endif
@@ -304,15 +313,13 @@ const char gSubMenu_RESET[][4] =
 
 const char * const gSubMenu_F_LOCK[] =
 {
-    "DEFAULT+\n137-174\n400-470",
+    "DEFAULT\n144-148\n420-450",
     "FCC HAM\n144-148\n420-450",
 #ifdef ENABLE_FEAT_F4HWN_CA
     "CA HAM\n144-148\n430-450",
 #endif
     "CE HAM\n144-146\n430-440",
     "GB HAM\n144-148\n430-440",
-    "137-174\n400-430",
-    "137-174\n400-438",
 #ifdef ENABLE_FEAT_F4HWN_PMR
     "PMR 446",
 #endif
@@ -320,7 +327,6 @@ const char * const gSubMenu_F_LOCK[] =
     "GMRS\nFRS\nMURS",
 #endif
     "DISABLE\nALL",
-    "UNLOCK\nALL",
 };
 
 const char gSubMenu_RX_TX[][6] =
@@ -399,6 +405,15 @@ const char gSubMenu_SCRAMBLER[][7] =
         "TINY",
         "CLASSIC"
     };
+
+    #ifdef ENABLE_FEAT_F4HWN_SCAN_SPEED
+        const char gSubMenu_SC_SPD[][7] =
+        {
+            "NORMAL",
+            "FAST",
+            "TURBO"
+        };
+    #endif
 
     #ifdef ENABLE_FEAT_F4HWN_NARROWER
         const char gSubMenu_SET_NFM[][9] =
@@ -709,13 +724,11 @@ void UI_DisplayMenu(void)
             break;
 #endif
 
-        case MENU_VOX:
-            #ifdef ENABLE_VOX
+        #ifdef ENABLE_VOX
+            case MENU_VOX:
                 sprintf(String, gSubMenuSelection == 0 ? gSubMenu_OFF_ON[0] : "%u", gSubMenuSelection);
-            #else
-                strcpy(String, gSubMenu_NA);
-            #endif
-            break;
+                break;
+        #endif
 
         case MENU_ABR:
             if(gSubMenuSelection == 0)
@@ -803,6 +816,9 @@ void UI_DisplayMenu(void)
         case MENU_350EN:
 #ifndef ENABLE_FEAT_F4HWN
         case MENU_SCREN:
+#endif
+#ifdef ENABLE_PWRON_PASSWORD
+        case MENU_LOGIN:
 #endif
 #ifdef ENABLE_FEAT_F4HWN
         case MENU_SET_TMR:
@@ -1018,14 +1034,7 @@ void UI_DisplayMenu(void)
             break;
 
         case MENU_F_LOCK:
-#ifdef ENABLE_FEAT_F4HWN
-            if(!gIsInSubMenu && gUnlockAllTxConfCnt>0 && gUnlockAllTxConfCnt<3)
-#else
-            if(!gIsInSubMenu && gUnlockAllTxConfCnt>0 && gUnlockAllTxConfCnt<10)
-#endif
-                strcpy(String, "READ\nMANUAL");
-            else
-                strcpy(String, gSubMenu_F_LOCK[gSubMenuSelection]);
+            strcpy(String, gSubMenu_F_LOCK[gSubMenuSelection]);
             break;
 
         #ifdef ENABLE_F_CAL_MENU
@@ -1114,17 +1123,6 @@ void UI_DisplayMenu(void)
             #endif
             break;
 
-        case MENU_TX_LOCK:
-            if(TX_freq_check(gEeprom.VfoInfo[gEeprom.TX_VFO].pTX->Frequency) == 0)
-            {
-                strcpy(String, "Inside\nF Lock\nPlan");
-            }
-            else
-            {
-                strcpy(String, gSubMenu_OFF_ON[gSubMenuSelection]);
-            }
-            break;
-
         case MENU_SET_LCK:
             strcpy(String, gSubMenu_SET_LCK[gSubMenuSelection]);
             break;
@@ -1133,6 +1131,12 @@ void UI_DisplayMenu(void)
         case MENU_SET_GUI:
             strcpy(String, gSubMenu_SET_MET[gSubMenuSelection]); // Same as SET_MET
             break;
+
+        #ifdef ENABLE_FEAT_F4HWN_SCAN_SPEED
+            case MENU_SC_SPD:
+                strcpy(String, gSubMenu_SC_SPD[gSubMenuSelection]);
+                break;
+        #endif
 
         #ifdef ENABLE_FEAT_F4HWN_NARROWER
             case MENU_SET_NFM:

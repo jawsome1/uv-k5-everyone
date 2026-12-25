@@ -14,6 +14,8 @@
  *     limitations under the License.
  */
 
+// Modified by jawsome1, 2026. See CHANGES.md.
+
 #include <string.h>
 
 #if !defined(ENABLE_OVERLAY)
@@ -39,6 +41,7 @@
     #include "sram-overlay.h"
 #endif
 #include "ui/inputbox.h"
+#include "ui/lock.h"
 #include "ui/menu.h"
 #include "ui/ui.h"
 
@@ -46,7 +49,6 @@
     #define ARRAY_SIZE(x) (sizeof(x) / sizeof(x[0]))
 #endif
 
-uint8_t gUnlockAllTxConfCnt;
 
 #ifdef ENABLE_F_CAL_MENU
     void writeXtalFreqCal(const int32_t value, const bool update_eeprom)
@@ -256,6 +258,9 @@ int MENU_GetLimits(uint8_t menu_id, int32_t *pMin, int32_t *pMax)
 #ifndef ENABLE_FEAT_F4HWN
         case MENU_SCREN:
 #endif
+#ifdef ENABLE_PWRON_PASSWORD
+        case MENU_LOGIN:
+#endif
 #ifdef ENABLE_FEAT_F4HWN
         case MENU_SET_TMR:
 #endif
@@ -406,7 +411,6 @@ int MENU_GetLimits(uint8_t menu_id, int32_t *pMin, int32_t *pMax)
             *pMax = 15;
             break;
 #endif
-        case MENU_TX_LOCK:
 #ifdef ENABLE_FEAT_F4HWN_INV
         case MENU_SET_INV:
             //*pMin = 0;
@@ -422,6 +426,12 @@ int MENU_GetLimits(uint8_t menu_id, int32_t *pMin, int32_t *pMax)
             //*pMin = 0;
             *pMax = ARRAY_SIZE(gSubMenu_SET_MET) - 1;
             break;
+        #ifdef ENABLE_FEAT_F4HWN_SCAN_SPEED
+            case MENU_SC_SPD:
+                //*pMin = 0;
+                *pMax = ARRAY_SIZE(gSubMenu_SC_SPD) - 1;
+                break;
+        #endif
         #ifdef ENABLE_FEAT_F4HWN_NARROWER
             case MENU_SET_NFM:
                 //*pMin = 0;
@@ -829,18 +839,6 @@ void MENU_AcceptSetting(void)
 #endif
 
         case MENU_F_LOCK: {
-            if(gSubMenuSelection == F_LOCK_NONE) { // select 10 times to enable
-                gUnlockAllTxConfCnt++;
-#ifdef ENABLE_FEAT_F4HWN
-                if(gUnlockAllTxConfCnt < 3)
-#else
-                if(gUnlockAllTxConfCnt < 10)
-#endif
-                    return;
-            }
-            else
-                gUnlockAllTxConfCnt = 0;
-
             gSetting_F_LOCK = gSubMenuSelection;
 
             #ifdef ENABLE_FEAT_F4HWN
@@ -947,6 +945,11 @@ void MENU_AcceptSetting(void)
         case MENU_SET_GUI:
             gSetting_set_gui = gSubMenuSelection;
             break;
+        #ifdef ENABLE_FEAT_F4HWN_SCAN_SPEED
+            case MENU_SC_SPD:
+                gSetting_scan_speed = gSubMenuSelection;
+                break;
+        #endif
         #ifdef ENABLE_FEAT_F4HWN_NARROWER
             case MENU_SET_NFM:
                 gSetting_set_nfm = gSubMenuSelection;
@@ -964,13 +967,17 @@ void MENU_AcceptSetting(void)
                 gEeprom.SET_KEY = gSubMenuSelection;
                 break;
         #endif
+        #ifdef ENABLE_PWRON_PASSWORD
+            case MENU_LOGIN:
+                if (gSubMenuSelection)
+                    UI_DisplayLock(true);
+                else
+                    gEeprom.POWER_ON_PASSWORD = 0xFFFFFFFF;
+                break;
+        #endif
         case MENU_SET_TMR:
             gSetting_set_tmr = gSubMenuSelection;
             break;
-        case MENU_TX_LOCK:
-            gTxVfo->TX_LOCK = gSubMenuSelection;
-            gRequestSaveChannel       = 1;
-            return;
 #endif
     }
 
@@ -1394,6 +1401,11 @@ void MENU_ShowCurrentSetting(void)
         case MENU_SET_GUI:
             gSubMenuSelection = gSetting_set_gui;
             break;
+        #ifdef ENABLE_FEAT_F4HWN_SCAN_SPEED
+            case MENU_SC_SPD:
+                gSubMenuSelection = gSetting_scan_speed;
+                break;
+        #endif
         #ifdef ENABLE_FEAT_F4HWN_NARROWER
             case MENU_SET_NFM:
                 gSubMenuSelection = gSetting_set_nfm;
@@ -1409,11 +1421,13 @@ void MENU_ShowCurrentSetting(void)
                 gSubMenuSelection = gEeprom.SET_KEY;
                 break;
         #endif
+        #ifdef ENABLE_PWRON_PASSWORD
+            case MENU_LOGIN:
+                gSubMenuSelection = gEeprom.POWER_ON_PASSWORD < 1000000;
+                break;
+        #endif
         case MENU_SET_TMR:
             gSubMenuSelection = gSetting_set_tmr;
-            break;
-        case MENU_TX_LOCK:
-            gSubMenuSelection = gTxVfo->TX_LOCK;
             break;
 #endif
 

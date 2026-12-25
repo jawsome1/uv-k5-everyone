@@ -1,0 +1,154 @@
+Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,RxDtcsCode,CrossMode,Mode,TStep,Skip,Power,Comment
+1,TARC 145.1,145.110000,-,0.600000,Tone,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,TARC W5IAS Lookout Mtn
+2,TARC 145.2,145.170000,-,0.600000,Tone,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,TARC W5IAS 41st and Lynn Lane; ARES net backup
+3,TARC 443.8,443.850000,+,5.000000,Tone,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,TARC W5IAS SuperLink hub; SKYWARN link
+4,TARC 6M,53.150000,-,1.700000,Tone,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; TARC W5IAS
+5,TARC 224,224.380000,-,1.600000,Tone,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; TARC W5IAS
+6,TRO 146.88,146.880000,-,0.600000,Tone,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,WA5LVT; Tulsa storm spotter net
+7,TRO 146.94,146.940000,-,0.600000,Tone,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,WA5LVT; storm spotter backup
+8,TRO 146.80,146.805000,-,0.600000,Tone,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,WA5LVT
+9,TRO 444.1,444.100000,+,5.000000,Tone,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,WA5LVT; tone not confirmed
+10,TRO 444.95,444.950000,+,5.000000,Tone,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,WA5LVT
+11,SKIA 444.7,444.725000,+,5.000000,Tone,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,WA5LVT Skiatook
+12,SKIA 442.1,442.175000,+,5.000000,Tone,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,W5RAB Skiatook
+13,TAEMA,146.835000,-,0.600000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,WT5EOC; analog and digital
+14,BA 146.91,146.910000,-,0.600000,Tone,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,W5BBS Broken Arrow
+15,BA 444.0,444.000000,+,5.000000,Tone,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,W5BBS Broken Arrow
+16,OWAS 146.7,146.700000,-,0.600000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,K5LAD Owasso
+17,OWAS 444.3,444.300000,+,5.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,K5LAD Owasso
+18,TUL 147.00,147.000000,+,0.600000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,K5JME
+19,TUL 147.39,147.390000,+,0.600000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,WB5NJU
+20,NWS LINK,442.125000,+,5.000000,Tone,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,W5IAS areawide weather link
+21,LATIMER,444.625000,+,5.000000,Tone,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,W5IAS link to 443.850
+22,PITTSBURG,444.975000,+,5.000000,Tone,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,W5IAS link to 443.850
+23,2M CALL,146.520000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,National 2 m simplex calling
+24,2M SIMP 1,146.550000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,Simplex
+25,2M SIMP 2,146.580000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,Simplex
+26,70CM CALL,446.000000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,National 70 cm simplex calling
+27,ISS VOICE,145.800000,-,1.310000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,ISS crew and SSTV downlink; transmits on the 144.490 uplink
+28,1.25M CALL,223.500000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; 1.25 m calling
+29,6M FM CALL,52.525000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; 6 m FM calling
+30,6M SSB,50.125000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,USB,5.00,,,Listen only; 6 m SSB calling
+31,17M SSB,18.130000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,USB,5.00,,,Listen only; HF 17 m
+32,WWV 20,20.000000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; time signal
+33,15M SSB,21.300000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,USB,5.00,,,Listen only; HF 15 m
+34,12M SSB,24.950000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,USB,5.00,,,Listen only; HF 12 m
+35,WWV 25,25.000000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; time signal
+36,10M SSB 1,28.400000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,USB,5.00,,,Listen only; HF 10 m
+37,10M SSB 2,28.450000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,USB,5.00,,,Listen only; HF 10 m
+38,10M FM,29.600000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; 10 m FM calling
+39,AIR GUARD,121.500000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; aircraft emergency
+40,AIR 122.75,122.750000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; plane to plane
+41,AIR 122.7,122.700000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; small airports
+42,AIR 122.8,122.800000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; small airports
+43,AIR 123.0,123.000000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; small airports
+44,MIL GUARD,243.000000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; military emergency
+45,MAR 06,156.300000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; marine safety
+46,MAR 09,156.450000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; marine calling
+47,MAR 13,156.650000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; marine bridge
+48,MAR 16,156.800000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; marine distress
+49,MAR 22A,157.100000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; Coast Guard
+50,MAR 68,156.425000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; marine
+51,MAR 69,156.475000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; marine
+52,MAR 71,156.575000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; marine
+53,MAR 72,156.625000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; marine
+54,MURS 1,151.820000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,5.00,,,Listen only
+55,MURS 2,151.880000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,5.00,,,Listen only
+56,MURS 3,151.940000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,5.00,,,Listen only
+57,MURS 4,154.570000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only
+58,MURS 5,154.600000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only
+59,NOAA 1,162.550000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; weather
+60,NOAA 2,162.400000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; weather
+61,NOAA 3,162.475000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; weather
+62,NOAA 4,162.425000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; weather
+63,NOAA 5,162.450000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; weather
+64,NOAA 6,162.500000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; weather
+65,NOAA 7,162.525000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; weather
+66,FRS 1,462.562500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,12.50,,,Listen only; FRS and GMRS
+67,FRS 2,462.587500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,12.50,,,Listen only; FRS and GMRS
+68,FRS 3,462.612500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,12.50,,,Listen only; FRS and GMRS
+69,FRS 4,462.637500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,12.50,,,Listen only; FRS and GMRS
+70,FRS 5,462.662500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,12.50,,,Listen only; FRS and GMRS
+71,FRS 6,462.687500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,12.50,,,Listen only; FRS and GMRS
+72,FRS 7,462.712500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,12.50,,,Listen only; FRS and GMRS
+73,FRS 8,467.562500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,12.50,,,Listen only; FRS and GMRS
+74,FRS 9,467.587500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,12.50,,,Listen only; FRS and GMRS
+75,FRS 10,467.612500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,12.50,,,Listen only; FRS and GMRS
+76,FRS 11,467.637500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,12.50,,,Listen only; FRS and GMRS
+77,FRS 12,467.662500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,12.50,,,Listen only; FRS and GMRS
+78,FRS 13,467.687500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,12.50,,,Listen only; FRS and GMRS
+79,FRS 14,467.712500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,12.50,,,Listen only; FRS and GMRS
+80,FRS 15,462.550000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; FRS and GMRS
+81,FRS 16,462.575000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; FRS and GMRS
+82,FRS 17,462.600000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; FRS and GMRS
+83,FRS 18,462.625000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; FRS and GMRS
+84,FRS 19,462.650000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; FRS and GMRS
+85,FRS 20,462.675000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; FRS and GMRS
+86,FRS 21,462.700000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; FRS and GMRS
+87,FRS 22,462.725000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; FRS and GMRS
+88,CB 1,26.965000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+89,CB 2,26.975000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+90,CB 3,26.985000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+91,CB 4,27.005000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+92,CB 5,27.015000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+93,CB 6,27.025000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+94,CB 7,27.035000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+95,CB 8,27.055000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+96,CB 9,27.065000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+97,CB 10,27.075000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+98,CB 11,27.085000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+99,CB 12,27.105000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+100,CB 13,27.115000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+101,CB 14,27.125000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+102,CB 15,27.135000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+103,CB 16,27.155000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+104,CB 17,27.165000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+105,CB 18,27.175000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+106,CB 19,27.185000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+107,CB 20,27.205000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+108,CB 21,27.215000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+109,CB 22,27.225000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+110,CB 23,27.255000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+111,CB 24,27.235000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+112,CB 25,27.245000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+113,CB 26,27.265000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+114,CB 27,27.275000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+115,CB 28,27.285000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+116,CB 29,27.295000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+117,CB 30,27.305000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+118,CB 31,27.315000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+119,CB 32,27.325000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+120,CB 33,27.335000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+121,CB 34,27.345000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+122,CB 35,27.355000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+123,CB 36,27.365000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+124,CB 37,27.375000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+125,CB 38,27.385000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+126,CB 39,27.395000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+127,CB 40,27.405000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,AM,5.00,,,Listen only; CB
+128,ISS RPT +2,437.810000,-,291.820000,Tone,67.0,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,ISS repeater; rising pass; uplink 145.990
+129,ISS RPT +1,437.805000,-,291.815000,Tone,67.0,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,ISS repeater; uplink 145.990
+130,ISS RPT,437.800000,-,291.810000,Tone,67.0,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,ISS repeater; overhead; uplink 145.990
+131,ISS RPT -1,437.795000,-,291.805000,Tone,67.0,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,ISS repeater; uplink 145.990
+132,ISS RPT -2,437.790000,-,291.800000,Tone,67.0,88.5,023,NN,023,Tone->Tone,FM,5.00,,5.0W,ISS repeater; setting pass; uplink 145.990
+133,ISS SSTV,437.550000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; ISS picture downlink
+134,ISS PKT V,145.825000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; ISS packet data
+135,ISS PKT U,437.825000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,5.00,,,Listen only; ISS packet data
+164,VCALL10,155.752500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,2.50,,,Public safety; national calling
+165,VTAC11,151.137500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,12.50,,,Public safety; national tactical
+166,VTAC12,154.452500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,2.50,,,Public safety; national tactical
+167,VTAC13,158.737500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,12.50,,,Public safety; national tactical
+168,VTAC14,159.472500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,2.50,,,Public safety; national tactical
+169,VFIRE22,154.265000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,5.00,,,Public safety; national fire
+170,VFIRE23,154.295000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,5.00,,,Public safety; national fire
+171,VFIRE24,154.272500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,2.50,,,Public safety; national fire
+172,VFIRE25,154.287500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,12.50,,,Public safety; national fire
+173,VFIRE26,154.302500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,2.50,,,Public safety; national fire
+174,VLAW31,155.475000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,5.00,,,Public safety; national police
+175,VLAW32,155.482500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,2.50,,,Public safety; national police
+176,VMED28,155.340000,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,5.00,,,Public safety; national medical
+177,VMED29,155.347500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,2.50,,,Public safety; national medical
+178,UCALL40,453.212500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,12.50,,,Public safety; national calling
+179,UTAC41,453.462500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,12.50,,,Public safety; national tactical
+180,UTAC42,453.712500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,12.50,,,Public safety; national tactical
+181,UTAC43,453.862500,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,NFM,12.50,,,Public safety; national tactical

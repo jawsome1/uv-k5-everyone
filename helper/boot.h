@@ -14,6 +14,8 @@
  *     limitations under the License.
  */
 
+// Modified by jawsome1, 2026. See CHANGES.md.
+
 #ifndef HELPER_BOOT_H
 #define HELPER_BOOT_H
 
@@ -36,6 +38,7 @@ typedef enum BOOT_Mode_t BOOT_Mode_t;
 
 BOOT_Mode_t BOOT_GetMode(void);
 void BOOT_ProcessMode(BOOT_Mode_t Mode);
+void BOOT_WaitForRelease(void);
 
 #endif
 
